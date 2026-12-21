@@ -1481,7 +1481,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               FAU_GEN.1.1, if additional information is required to be recorded within the audit
               data, it should be included in this selection.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall check the TSS and ensure that it lists all of the auditable
                 events and provides a format for audit data. Each audit data format type must
@@ -1548,7 +1548,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
           </f-element>
           <f-element id="fel-audit-provide">
             <title>The TSF shall provide the audit data in a manner suitable for the userto interpret the information.</title>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>There are no TSS evaluation activities for this component.<h:br/><h:br/></TSS>
               <Guidance>There are no guidance evaluation activities for this component.<h:br/><h:br/></Guidance>
               <Tests>
@@ -1584,7 +1584,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               that can be selected to trigger an audit event. This can be configured through an
               interface on the TSF for a user or administrator to invoke. For the ST author, the
               assignment is used to list any additional criteria or "none".</note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>There are no TSS evaluation activities for this component.<h:br/><h:br/></TSS>
               <Guidance>
                 The evaluator shall review the administrative guidance to ensure that the
@@ -1623,7 +1623,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               The TSF shall be able to [<h:i>prevent</h:i>] unauthorized
               modifications to the stored audit data in the audit trail.
             </title>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall ensure that the TSS lists the location of all logs and the
                 access controls of those files such that unauthorized modification and deletion are
@@ -1647,7 +1647,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
           <f-element id="fel-audit-loss">
             <title>The TSF shall [<h:i>overwrite the oldest stored audit records</h:i>] <h:s>[assignment: other actions to be taken in case of audit storage
               failure and conditions for the actions]</h:s> if the audit data storage is full.</title>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall examine the TSS to ensure that it describes the size limits
                 on the audit records, the detection of a full audit trail, and the actions taken
@@ -1800,7 +1800,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               <h:p>When generating ECC keys pairs for key agreement and if “ECDH” is claimed in FCS_CKM_EXT.7/LOCKED or FCS_CKM_EXT.7/UNLOCKED, then “ECC–ERB” or “ECC–RS” must be claimed. The sizes of the private key, which is a scalar, and the public key, which is a point on the elliptic curve, are determined by the choice of the curve.</h:p>
               <h:p>When generating ECC key pairs for digital signature generation and if “ECDSA” is claimed in FCS_COP.1/SigGen, then “ECC–ERB” or “ECC–RS” must be claimed. The sizes of the private key, which is a scalar, and the public key, which is a point on the elliptic curve, are determined by the choice of the curve.</h:p>
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall examine the TSS to verify that it describes how the TOE generates a key
 						based on output from a random bit generator as defined in FCS_RBG.1. The evaluator shall
@@ -2445,7 +2445,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
                 </selectable>
               </selectables>
             </title>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall examine the TSS to verify that it describes how the TOE obtains a symmetric
                 cryptographic key through direct generation from a random bit generator as defined in
@@ -2495,7 +2495,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
             <note role="application">
               <h:p>Key encapsulation is used in support of TLS when ML-KEM is used as the method of key establishment. Key wrapping is used in support of wireless LAN communications so it is always required. If "key encapsulation..." is selected, FCS_COP.1/KeyEncap is claimed.</h:p>
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall ensure that the TSS documents that the security strength supported by
                 the selected key distribution methods is sufficient for the security strength of the keys
@@ -2540,7 +2540,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               <h:p>There are multiple situations in which plaintext keying material is no longer needed, including when the TOE is powered off, when the wipe when trusted channels are disconnected, when keying material is no longer needed by the trusted channel per the protocol, and when transitioning to the locked state (for those values derived from the Password Authentication Factor or that key material which is protected by the password-derived or biometric-unlocked KEK as defined in FCS_STG_EXT.2 – see Figure 3). For keys (or key material used to derive those keys) protecting sensitive data received in the locked state, "no longer needed" includes "while in the locked state." The assignment for "other circumstances for destruction" is completed for any user or Administrator directed key destruction such as initiating the wipe function or other manual destruction.</h:p>
               <h:p>Key storage areas in non-volatile storage can be overwritten with any value that renders the keys unrecoverable. The value used can be all zeroes, all ones, or any other pattern or combination of values significantly different than the value of the key itself. When ‘a value that does not contain any keying material’ is chosen, it means that the TOE uses some other specified data not drawn from a source that may contain keying material or reveal information about it or any other TSF-protected data. In other words, the data used for overwriting is carefully selected and not taken from a general ‘pool’ that might contain current or residual data that itself requires confidentiality protection. If multiple copies exist, all copies must be destroyed.</h:p>
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 <h:p>The evaluator shall verify that the TSS identifies all plaintext keys and keying material stored by the TOE, the type of memory in which it is stored, and when and how the keying material is erased. If the TOE uses one or more KEKs to protect stored keying material, the evaluator shall verify that the TSS describes the destruction of that keying material, either directly or by destruction of the KEK used to encrypt it.</h:p>
                 <h:p>If different types of memory are used to store the materials to be protected, the evaluator shall check to ensure that the TSS describes the clearing procedure in terms of the memory in which the data are stored (for example, "secret keys stored on flash are cleared by overwriting once with zeros, while secret keys stored on the internal persistent storage device are cleared by overwriting one time with a random pattern that is changed before each write"). For block erases, the evaluator shall also ensure that the TSS identifies the block erase command that is used and shall verify that the command used also addresses any copies of the plaintext key material that may be created, e.g. in order to optimize the use of Flash memory.</h:p>
@@ -2628,7 +2628,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               device manufacturer must not be able to access a REK after the manufacturing process
               has been completed. The Evaluation Activities for these two cases differ.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall review the TSS to determine that a REK is supported by the
                 TOE, that the TSS includes a description of the protection provided by the TOE for a
@@ -2724,7 +2724,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               Expansion using the key derivation functions defined in SP 800-108 (as described in
               Section 6 of SP 800-56C).
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall ensure that the documentation of the product's encryption key
                 management is detailed enough that, after reading, the product's key management hierarchy is clear 
@@ -3139,7 +3139,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               key derivation functions defined in SP 800-108 (as described in Section 6 of SP
               800-56C).
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall examine the key hierarchy section of the TSS to ensure that
                 the formation of all KEKs are described and that the key sizes match that described
@@ -3492,7 +3492,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
           </f-element>
           <f-element id="fel-wipe-power">
             <title>The TSF shall perform a power cycle on conclusion of the wipe procedure.</title>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall check to ensure the TSS describes how the device is wiped, the type of clearing procedure that is performed (cryptographic erase or overwrite) and, if overwrite is performed, the overwrite procedure (overwrite with zeros, overwrite three or more times by a different alternating pattern, overwrite with random pattern, or block erase).
                 <h:br/>
@@ -3575,7 +3575,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
                 </h:li>
               </h:ul>
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall verify that the TSS contains a description regarding the
                 salt generation, including which algorithms on the TOE require salts. The evaluator
@@ -3695,7 +3695,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
             </title>
             <note role="application">This SFR defines the asymmetric key scheme used to protect data
               at rest as defined by FDP_DAR_EXT.2.2.</note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>The evaluator shall ensure that the TSS documents that the security strength of the
                 material contributed by the TOE is sufficient for the security strength of the key and the
                 agreement method.</TSS>
@@ -4017,7 +4017,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               is included in the ST and P-256 may only be used specifically for Bluetooth functions.
               <h:p/>
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>The evaluator shall ensure that the TSS documents that the security strength of the
                 material contributed by the TOE is sufficient for the security strength of the key and the
                 agreement method. If support for P-256 is claimed, the evaluator shall examine the TSS to verify that it is only used for Bluetooth functions.</TSS>
@@ -4199,7 +4199,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               If this SFR is claimed, then FCS_COP.1/KeyedHash and FCS_RBG.1 must also be claimed.
               <h:p/>
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall verify that the TSS documents that the selection of the keyed hash
                 algorithm, iteration count, length of salt, and other mitigations are sufficient for the
@@ -4287,7 +4287,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               <h:p>This SFR is claimed if "mutable hardware" is selected in FCS_CKM_EXT.1.1. It is not claimed if "immutable hardware" is selected because it is implicitly met in that case.</h:p>
               <h:p>The lack of a public or documented API for performing this function is not sufficient to meet the requirement if a private or undocumented function exists to perform it.</h:p>
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>The evaluation activity for this component is performed in conjunction with the evaluation activity for FCS_CKM_EXT.1.</TSS>
               <Guidance/>
               <Tests/>
@@ -4342,7 +4342,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               <xref to="bluetooth"/>
               is claimed and only for the purpose of Bluetooth communications.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall examine the TSS to ensure that it describes the construction of any IVs,
                 nonces, and tags in conformance with the relevant specifications.
@@ -4573,7 +4573,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
 	        4096-bit RSA, or ECC with P-384; and SHA-512 for ECC with P-521.
               </h:p>
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>The evaluator shall examine the TSS to verify that if SHA-256 is selected, that it is being 
                 used only as a PRF or MAC step in a key derivation function or as part of LMS, and not as a hash algorithm.</TSS>
               <Guidance/>
@@ -4761,7 +4761,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
                 algorithm used for FCS_COP.1/Hash.</h:p>
               <h:p>In accordance with CNSA, HMAC-SHA-256 may be used only as a PRF or MAC step in a key derivation function.</h:p>
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall examine the TSS to ensure that the size of the key is sufficient for the desired
                 security strength of the output.
@@ -4875,7 +4875,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               </selectables>
             </title>
             <note role="application">This SFR is claimed when "key encapsulation" is selected in FCS_CKM.2.1. For this PP, the only anticipated use of key encapsulation is the use of ML-KEM as part of key establishment for trusted communications.</note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall ensure that the TSS documents that the selection of the key size is
 						sufficient for the security strength of the key encapsulated.
@@ -5017,7 +5017,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
             </title>
             <note role="application">NIST 800-57p1rev5 sec. 5.6.2 specifies that the size of key used to protect the key being 
 					transported should be at least the security strength of the key it is protecting.</note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall ensure that the TSS documents that the selection of the key size is
 						sufficient for the security strength of the key wrapped.
@@ -5199,7 +5199,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
                 </selectable>
               </selectables>
             </title>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall examine the TSS and verify that any hash function is the appropriate security
 						strength for the signing algorithm.
@@ -5724,7 +5724,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
                 </selectable>
               </selectables>
             </title>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>The evaluator shall examine the TSS to verify that any one-time values such as nonces or masks
            are constructed and used in accordance with the relevant standards.</TSS>
               <Guidance/>
@@ -6162,7 +6162,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               </selectables>
             </title>
             <note role="application">At minimum, the TOE is required to support AES-CBC to provide this algorithm as a cryptographic service to tenant software as defined in FCS_SRV_EXT.1.</note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall examine the TSS to ensure that it describes the construction of any IVs,
                   tweak values, and counters in conformance with the relevant specifications.
@@ -6444,7 +6444,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
             </title>
             <note role="application">In accordance with CNSA 2.0, SHAKE is permitted to be used only as a component of LMS or XMSS. 
               Therefore this component is claimed only if LMS or XMSS is claimed in FCS_COP.1/SigVer.</note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS/>
               <Guidance/>
               <Tests>
@@ -6601,7 +6601,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
                 trusted channel if the peer certificate is deemed invalid.
               </h:p>
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>There are no TSS evaluation activities for this component.<h:br/><h:br/></TSS>
               <Guidance>There are no guidance evaluation activities for this component.<h:br/><h:br/></Guidance>
               <Tests>
@@ -6645,7 +6645,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               Thus, this requirement addresses only IVs generated for key storage and data storage
               encryption.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall examine the key hierarchy section of the TSS to ensure that
                 the encryption of all keys is described and the formation of the IVs for each key
@@ -6805,7 +6805,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
                 min-entropy from external sources that contribute to the overall entropy requirements for 
                 the DRBG.</h:p>
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <h:p>The evaluator shall examine the entropy documentation required by FCS_RBG.1 to verify that it identifies, for each DRBG function implemented by the TOE, the TSF external interface that is used to seed the TOE's DRBG. The evaluator shall verify that this includes the amount of sampled data and the min-entropy rate of the sampled data such that it can be determined that the TSF can derive a seed from it that has the claimed amount of min-entropy. If the TSF uses an entropy source that can be assumed to have full entropy, the seed is the output data from the entropy source. If the TSF uses an entropy source where the min-entropy of the data is less than 1:1, the evaluator shall verify that the entropy documentation identifies how large the collected data sample is and how TSF derives this data into a seed that has the claimed min-entropy.</h:p>
               <TSS/>
               <Guidance/>
@@ -6836,7 +6836,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               <h:p>One can apply NIST SP 800-90B (or AIS-31) statistical tests against internal entropy sources
                 (aka raw entropy) to confirm the min-entropy of the entropy source.</h:p>
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <h:p>The evaluator shall examine the entropy documentation required by FCS_RBG.1 to verify that it identifies, for each DRBG function implemented by the TOE, the TSF entropy source that is used to seed the TOE's DRBG. The evaluator shall verify that this includes the amount of sampled data and the min-entropy rate of the sampled data such that it can be determined that the TSF can derive a seed from it that has the claimed amount of min-entropy. If the TSF uses an entropy source that can be assumed to have full entropy, the seed is the output data from the entropy source. If the TSF uses an entropy source where the min-entropy of the data is less than 1:1, the evaluator shall verify that the entropy documentation identifies how large the collected data sample is and how TSF derives this data into a seed that has the claimed min-entropy.</h:p>
               <TSS/>
               <Guidance/>
@@ -6856,7 +6856,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
                 <xref to="fel-rbg-init-seed-how"/>, i.e., the TSF performs some sort of operation to combine data from multiple distinct sources into a value that is used to derive a seed. If the TOE has only a single entropy source, this is specified using FCS_RBG.3. FCS_RBG.5 defines the mechanism by which these sources are combined to ensure sufficient minimum entropy.
               </h:p>
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <h:p>The evaluator shall examine the entropy documentation required by FCS_RBG.1 to verify that it identifies, for each DRBG function implemented by the TOE, each TSF entropy source used to seed the TOE's DRBG.</h:p>
               <TSS/>
               <Guidance/>
@@ -6889,7 +6889,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               (aka raw entropy) to confirm the min-entropy of the entropy sources either in aggregate or
               individually.</h:p>
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <h:p>Using the entropy sources defined in FCS_RBG.4, the evaluator shall examine the entropy documentation required by FCS_RBG.1 to verify that it describes the method by which data from these sources are combined into a single seed. This should include an estimation of the rate at which each entropy source outputs data and whether this is dependent on any system-specific factors so that each source's relative contribution to the overall entropy is understood. The evaluator shall verify that the amount of sampled data, the min-entropy rate of the sampled data, and the method by which the multiple sampled data sources are combined can be used to determine that the TSF can derive a seed from it that has the claimed amount of min-entropy. This includes any description of how the TSF derives data larger than the seed value into a seed that has the claimed min-entropy.</h:p>
               <TSS/>
               <Guidance/>
@@ -6906,7 +6906,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               interface to make the output, as defined in FCS_RBG.1 Random bit generation (RBG),
               available as a service to entities outside of the TOE.
             </title>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>The evaluator shall verify that the TSS identifies the interface that the TSF makes available for calling applications to obtain DRBG output.</TSS>
               <Guidance>The evaluator shall verify that the guidance documentation includes an API specification for the random bit generation service such that it is clear how a calling application is able to obtain DRBG output from the TSF.</Guidance>
               <Tests>The evaluator shall invoke the API specified by the guidance documentation to determine that the TSF provides DRBG output upon proper invocation of the API.</Tests>
@@ -6930,7 +6930,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               that the state is 'known', and therefore cannot contribute entropy to the DRBG, but can
               introduce enough variation that the initial DRBG values are not predictable and
               exploitable.</note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluation activity for this requirement is captured in the DRBG documentation
                 for
@@ -6959,7 +6959,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
             <note role="application">as defined in SP 800-90A, the TSF must not count data input
               from an application towards the entropy required by FCS_RBG.1. Thus, the TSF must
               not allow the only input to the DRBG seed to be from an application.</note>
-            <aactivity level="element">
+            <aactivity level="component">
               The evaluator shall verify that this function is included as an interface to
               the DRBG in the documentation required by
               <xref to="entropyappendix"/>
@@ -7021,7 +7021,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               <h:p>A conformant TOE is required to provide to provide an interface for third-party applications to invoke AEAD, hash, HMAC, and digital signature functions. The functions made available by the TSF may be a subset of those functions claimed; for example, if the TOE claims both CCM and GCM modes in FCS_COP.1/AEAD but CCM is only implemented in hardware for the purpose of Bluetooth, it is sufficient to offer only GCM. The TSF is not required to provide algorithm services for the selectable algorithms, but they should be included within the TOE boundary if supported.</h:p>
               <h:p>The TSF must also provide a service for generation of symmetric keys as defined in FCS_CKM.1/SKC. However, since this PP specifies "direct generation from a random bit generator" as the only mechanism for doing this, it is not necessary to list that service here because FCS_RBG.6 already requires the TSF to make the output of its DRBG available to third parties. There is no extra step to generate a symmetric key from random bits; the random bits themselves are the key.</h:p>
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluation shall verify that the TSS (or other product documentation) includes the security functions (cryptographic algorithms)
                 described in these requirements.
@@ -7069,7 +7069,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
             <note role="application">The TOE will, therefore, be required to perform cryptographic
               operations on behalf of applications using the keys stored in the TOE’s secure key
               storage.</note>
-            <aactivity level="element">
+            <aactivity level="component">
               The evaluator shall verify that the API documentation for the secure key
               storage includes the cryptographic operations by the stored keys.
               <h:br/>
@@ -7254,7 +7254,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               <xref to="mf-keyWipeRules"/>
               in FMT_MOF_EXT.1.1.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall verify that the API documentation provided in the TSS (or other documentation) includes the security functions (import, use, and
                   destruction) described in these requirements. The API documentation shall include the
@@ -7386,6 +7386,26 @@ FPT_TST_EXT.2(2) - POSTKERNEL
                 any Long-term trusted channel key material supported by the TOE. At a minimum, a TOE
                 must support at least Wi-Fi and Bluetooth keys.
             </note>
+          </f-element>
+          <f-element id="fel-encrypt-key-how">
+            <title>DEKs, KEKs, <assignable id="fcs_stg_ext.2.2_1">any long-term trusted channel key material</assignable> and <selectables><selectable id="fcs_stg_ext.2.2_2">all software-based key storage</selectable><selectable id="fcs_stg_ext.2.2_3" exclusive="yes">no other keys</selectable></selectables> shall be encrypted using one of the following methods: <selectables><selectable id="fcs_stg_ext.2.2_4">using a SP800-56B key establishment scheme</selectable><selectable id="fcs_stg_ext.2.2_5">using AES in the following modes: <selectables><selectable id="fcs_stg_ext.2.2_6">Key Wrap (KW) as defined in FCS_COP.1/KeyWrap</selectable><selectable id="fcs_stg_ext.2.2_7">Key Wrap with Padding (KWP) as defined in FCS_COP.1/KeyWrap</selectable><selectable id="fcs_stg_ext.2.2_8">GCM as defined in FCS_COP.1/AEAD</selectable><selectable id="fcs_stg_ext.2.2_9">CCM as defined in FCS_COP.1/AEAD</selectable><selectable id="fcs_stg_ext.2.2_10">CBC as defined in FCS_COP.1/SKC</selectable></selectables> </selectable></selectables>.</title>
+            <ext-comp-def-title>
+              <title>
+                DEKs, KEKs,
+                <assignable>any long-term trusted channel key material</assignable>
+                and
+                <selectables>
+                  <selectable>all software-based key storage</selectable>
+                  <selectable exclusive="yes">no other keys</selectable>
+                </selectables>
+                shall be encrypted using one of the following methods:
+                <assignable>key encryption method</assignable>
+              </title>
+            </ext-comp-def-title>
+            <note role="application">The ST author selects which key encryption schemes are used by
+                the TOE. This requirement refers only to KEKs as defined this PP and does not refer to
+                those KEKs specified in other standards. The ST author must assign the same Long-term
+                trusted channel key material assigned in FCS_STG_EXT.2.1.</note>
             <aactivity level="component">
               <TSS>
                 The evaluator shall review the TSS to determine that the TSS includes key
@@ -7419,26 +7439,6 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               <Guidance>There are no guidance evaluation activities for this component.<h:br/><h:br/></Guidance>
               <Tests>There are no test evaluation activities for this component.</Tests>
             </aactivity>
-          </f-element>
-          <f-element id="fel-encrypt-key-how">
-            <title>DEKs, KEKs, <assignable id="fcs_stg_ext.2.2_1">any long-term trusted channel key material</assignable> and <selectables><selectable id="fcs_stg_ext.2.2_2">all software-based key storage</selectable><selectable id="fcs_stg_ext.2.2_3" exclusive="yes">no other keys</selectable></selectables> shall be encrypted using one of the following methods: <selectables><selectable id="fcs_stg_ext.2.2_4">using a SP800-56B key establishment scheme</selectable><selectable id="fcs_stg_ext.2.2_5">using AES in the following modes: <selectables><selectable id="fcs_stg_ext.2.2_6">Key Wrap (KW) as defined in FCS_COP.1/KeyWrap</selectable><selectable id="fcs_stg_ext.2.2_7">Key Wrap with Padding (KWP) as defined in FCS_COP.1/KeyWrap</selectable><selectable id="fcs_stg_ext.2.2_8">GCM as defined in FCS_COP.1/AEAD</selectable><selectable id="fcs_stg_ext.2.2_9">CCM as defined in FCS_COP.1/AEAD</selectable><selectable id="fcs_stg_ext.2.2_10">CBC as defined in FCS_COP.1/SKC</selectable></selectables> </selectable></selectables>.</title>
-            <ext-comp-def-title>
-              <title>
-                DEKs, KEKs,
-                <assignable>any long-term trusted channel key material</assignable>
-                and
-                <selectables>
-                  <selectable>all software-based key storage</selectable>
-                  <selectable exclusive="yes">no other keys</selectable>
-                </selectables>
-                shall be encrypted using one of the following methods:
-                <assignable>key encryption method</assignable>
-              </title>
-            </ext-comp-def-title>
-            <note role="application">The ST author selects which key encryption schemes are used by
-                the TOE. This requirement refers only to KEKs as defined this PP and does not refer to
-                those KEKs specified in other standards. The ST author must assign the same Long-term
-                trusted channel key material assigned in FCS_STG_EXT.2.1.</note>
           </f-element>
           <audit-event/>
         </f-component>
@@ -7488,7 +7488,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               Key Wrapping
                 must be implemented per SP800-38F.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall examine the key hierarchy description in the TSS section to
                   verify that each encrypted key is integrity protected according to one of the
@@ -7811,7 +7811,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               is selected in FDP_ACF_EXT.1.2, 
               FDP_ACF_EXT.2 must be included in the ST.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>There are no TSS evaluation activities for this component.<h:br/><h:br/></TSS>
               <Guidance>There are no guidance evaluation activities for this component.<h:br/><h:br/></Guidance>
               <Tests>For each selected resource, the evaluator shall cause data to be placed into
@@ -7837,7 +7837,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
                 <selectable id="fdp_acf_ext.3.1_2">no exceptions</selectable>
               </selectables>.
             </title>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>There are no TSS evaluation activities for this component.<h:br/><h:br/></TSS>
               <Guidance>There are no guidance evaluation activities for this component.<h:br/><h:br/></Guidance>
               <Tests>
@@ -7880,7 +7880,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               itself if the application is not included in the TOE. The lack of a public/documented
               API for performing backups, when a private/undocumented API exists, is not sufficient
               to meet this requirement.</note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>There are no TSS evaluation activities for this component.<h:br/><h:br/></TSS>
               <Guidance>There are no guidance evaluation activities for this component.<h:br/><h:br/></Guidance>
               <Tests>
@@ -7915,7 +7915,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
           <f-element id="fdp-blt-ext-1e1">
             <title>The TSF shall limit the applications that may communicate with a particular paired Bluetooth device.</title>
             <note role="application">Not every application with privileges to use Bluetooth should be permitted to communicate with every paired Bluetooth device. For example, the TSF may choose to require that only the application that initiated the current connection may communicate with the device, or it may strictly tie the paired device to the first application that makes a socket connection to the device following initial pairing. Additionally, for more flexibility, the TSF may choose to provide the user with a way to select which applications on the device may communicate with or observe communications with each paired Bluetooth device.</note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>The evaluator shall ensure that the TSS describes the mechanism used to prevent unrestricted access to paired Bluetooth devices (or their communication data) by every application with access to the Bluetooth system service on the TOE. The evaluator shall verify that this method either restricts access to a single application or provides explicit control of the applications that may communicate with the paired Bluetooth device. <h:br/><h:br/></TSS>
               <Guidance>The evaluator shall verify that the AGD contains the steps to configure which applications are allowed to communicate with a given Bluetooth peripheral.<h:br/><h:br/></Guidance>
               <Tests>The evaluator shall establish a Bluetooth connection with any peripheral. The evaluator shall verify that an application that is allowed to communicate with the Bluetooth peripheral is able to and that an application that is not allowed to communicate with that Bluetooth peripheral is unable to communicate with the peripheral. </Tests>
@@ -7966,7 +7966,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
             </ext-comp-def-title>
             <note role="application">IVs must be generated in accordance with
               FCS_IV_EXT.1.1.</note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>The evaluator shall verify that the TSS section of the ST indicates which data is
                 protected by the DAR implementation and what data is considered TSF data. The
                 evaluator shall ensure that this data includes all protected data.</TSS>
@@ -8248,7 +8248,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               <xref to="mf-alwaysOnVPN"/>. Always-on means the establishment of an IPsec trusted channel
               to allow any communication by the TSF.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall verify that the TSS section of the ST describes the routing
                 of IP traffic through processes on the TSF when a VPN client is enabled. The
@@ -8305,7 +8305,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
           </dependencies>
           <f-element id="fel-trust-anchor">
             <title>The TSF shall provide protected storage for the Trust Anchor Database.</title>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall ensure the TSS describes the Trust Anchor Database
                 implemented that contain certificates used to meet the requirements of this PP. This
@@ -8352,7 +8352,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
           <f-element id="fel-tls-app-init-stub">
             <title>The TSF shall permit the non-TSF applications to initiate communication via the
 	        trusted channel.</title>
-            <aactivity level="element">
+            <aactivity level="component">
               <no-tests/>
             </aactivity>
           </f-element>
@@ -8394,7 +8394,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
           <f-element id="fel-tls-app-init">
             <title>The TSF shall permit the non-TSF applications to initiate communication via the
               trusted channel.</title>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall verify that the API documentation provided in the TSS (or other documentation) includes the security functions (protection channel)
                 described in these requirements, and verify that the APIs implemented to support this
@@ -8480,7 +8480,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
           <f-element id="fel-bluetooth-chan">
             <title>The TSF shall permit the non-TSF applications to initiate communication via the
               trusted channel.</title>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall verify that the API documentation provided in the TSS (or other documentation) includes the security functions (protection channel)
                 described in these requirements, and verify that the APIs implemented to support this
@@ -8720,7 +8720,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
             <note role="application">This requirement is to ensure that if power is cut to the
               device directly after an authentication attempt, the counter will be incremented to
               reflect that attempt.</note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall ensure that the TSS describes that a value corresponding to
                 the number of unsuccessful authentication attempts since the last successful
@@ -8801,7 +8801,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               ST author also selects the special characters that are supported by the TOE; they may
               optionally list additional special characters supported using the assignment.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>There are no TSS evaluation activities for this component.<h:br/><h:br/></TSS>
               <Guidance>The evaluator shall examine the operational guidance to determine that it
                 provides guidance to security administrators on the composition of strong passwords,
@@ -8838,7 +8838,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               implement the timing of the delays in the requirements using unequal or equal timing
               of delays. The minimum delay specified in this requirement provides defense against
               brute forcing.</note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall verify that the TSS describes the method by which
                 authentication attempts are not able to be automated. The evaluator shall ensure
@@ -8893,7 +8893,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
             <note role="application">Rules regarding how the authentication
               factors interact in terms of unsuccessful authentication are covered in
               FIA_AFL_EXT.1.</note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall ensure that the TSS describes each mechanism provided to
                 support user authentication and the rules describing how the authentication
@@ -9004,7 +9004,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               secret. Where applicable, the TSF must not reveal or make public the reasons for
               authentication failure.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall ensure that the TSS describes the means of obscuring the
                 authentication entry, for all authentication methods defined in FIA_UAU.5.1.
@@ -9049,7 +9049,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               Authentication Factor. The Password Authentication Factor is also required in order
               derive the key used to decrypt sensitive data, which includes software-based secure
               key storage.</note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall verify that the TSS section of the ST describes the process
                 for decrypting protected data and keys. The evaluator shall ensure that this process
@@ -9122,7 +9122,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               of FMT_SMF_EXT.1 and unauthorized users can
               take a picture when the device is in locked state, this action must be listed.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall verify that the TSS describes the actions allowed by
                 unauthorized users in the locked state.
@@ -9227,7 +9227,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               multiple API calls may be required; all of these calls should be clearly
               documented.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall verify that the API documentation provided in the TSS (or other documentation) includes the security function (certificate validation)
                 described in this requirement. This documentation shall be clear as to which results
@@ -10634,7 +10634,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               <h:br/>
               <h:br/>
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall verify that the TSS describes all management functions, what
                 roles can perform each function, and how these functions are (or can be)
@@ -10766,7 +10766,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               is selected the wipe  must be in accordance with FCS_CKM_EXT.5.1.
 			  Thus cryptographically wiping the device is an acceptable remediation action.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall verify that the TSS describes all available remediation
                 actions, when they are available for use, and any other administrator-configured
@@ -10811,7 +10811,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
             <title>The TSF shall provide a mechanism that allows users to view a list of currently
               authorized administrators and the management functions that each administrator is
               authorized to perform.</title>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>There are no TSS evaluation activities for this component.<h:br/><h:br/></TSS>
               <Guidance>There are no guidance evaluation activities for this component.<h:br/><h:br/></Guidance>
               <Tests>The evaluator shall cause the TOE to be enrolled into management. The
@@ -10863,7 +10863,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               unpredictable bits.</title>
             <note role="application">The 8 unpredictable bits may be provided by the TSF DRBG (as
               defined in FCS_RBG.1) but is not required.</note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall ensure that the TSS section of the ST describes how the 8
                 bits are generated and provides a justification as to why those bits are
@@ -10905,7 +10905,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
           <f-element id="fel-page-perms">
             <title>The TSF shall be able to enforce read, write, and execute permissions on every
               page of physical memory.</title>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall ensure that the TSS describes of the memory management unit
                 (MMU), and ensures that this description documents the ability of the MMU to enforce
@@ -10932,7 +10932,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               opposed to kernel mode, for instance) of the processor. While not all TSF processes
               must implement such protection, it is expected that most of the processes (to include
               libraries used by TSF processes) do implement buffer overflow protections.</note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall determine that the TSS contains a description of stack-based
                 buffer overflow protections implemented in the TSF software which runs in the
@@ -10986,7 +10986,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               device over a wired interface, either when the device is in a screen-locked state or
               booted into auxiliary boot modes.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall ensure that the TSS describes the mechanisms that are in
                 place that prevents non-TSF software from modifying the TSF software or TSF data
@@ -11066,7 +11066,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
             <title>The base address of any kernel-space memory mapping will consist of <assignable id="fpt_aex_ext.5.2_1">number greater than or equal to 4</assignable> unpredictable bits.</title>
             <note role="application">The unpredictable bits may be provided by the TSF DRBG (as
               defined in FCS_RBG.1).</note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall ensure that the TSS section of the ST describes how the
                 bits are generated and provides a justification as to why those bits are
@@ -11109,7 +11109,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               exception is permitted. It is expected that the memory management unit will transition
               the system to a non-operational state if any violation is detected in kernel memory
               space.</note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall ensure that the TSS describes how the operating system of the
                 application processor prevents all processes executing in a non-privileged execution
@@ -11174,7 +11174,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               Integrity, Access Control, and Anti-Exploitation requirements) will apply to
               application processors and baseband processors.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall ensure that the TSS section of the ST describes at a high
                 level how the processors on the Mobile Device interact, including which bus
@@ -11224,7 +11224,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               support for the OBEX profile should be suspended until the next time the user requests
               its use.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall ensure that the TSS lists all Bluetooth profiles that are
                 disabled while not in use by an application and which need explicit user action in
@@ -11251,7 +11251,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               The TSF shall preserve a secure state when the following types of failures occur: [<h:i>DRBG self-test failure</h:i>].
             </title>
             <note role="application">The intent of this requirement is to ensure that cryptographic services requiring random bit generation cannot be performed if a failure of a self-test defined in FPT_TST.1 occurs.</note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>The evaluator shall verify that the TSF describes how the TOE enters an error state in the event of a DRBG self-test failure.</TSS>
               <Guidance>The evaluator shall verify that the guidance documentation describes the error state that results from a DRBG self-test failure and the actions that a user or administrator should take in response to attempt to resolve the error state.</Guidance>
               <Tests/>
@@ -11276,7 +11276,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
             </ext-comp-def-title>
             <note role="application">This requirement means that access to JTAG must be disabled
               either through hardware or restricted through the use of a signing key.</note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 If
                 <xref to="s-jtag-kill-hw"/>
@@ -11343,7 +11343,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               is selected in FIA_UAU.5.1 keying
               material also refers to the PIN/password used as part of the hybrid authentication.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall consult the TSS section of the ST in performing the Evaluation
                 Activities for this requirement.
@@ -11411,7 +11411,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               to provide cryptographic key operations (signature, encryption, and decryption) on
               behalf of applications (FCS_SRV_EXT.2.1) that have access to those keys.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall consult the TSS section of the ST in performing the Evaluation
                 Activities for this requirement. The evaluator shall ensure that the TSS describes
@@ -11457,7 +11457,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               secure key storage (FCS_STG_EXT.1). The intent of this requirement is to prevent the
               plaintext keys from being exported during a backup authorized by the TOE user or
               administrator.</note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The ST author will provide a statement of their policy for handling and
                 protecting keys. The evaluator shall check to ensure the TSS describes a policy in
@@ -11492,7 +11492,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
           </dependencies>
           <f-element id="fel-selftest-trans">
             <title>The TSF shall transition to non-operational mode and <selectables><selectable id="fpt_not_ext.1.1_1">log failures in the audit record</selectable><selectable id="fpt_not_ext.1.1_2">notify the administrator</selectable><selectable id="fpt_not_ext.1.1_3"><assignable id="fpt_not_ext.1.1_3">other actions</assignable></selectable><selectable id="fpt_not_ext.1.1_4" exclusive="yes">no other actions</selectable></selectables>  when the following types of failures occur: <h:ul><h:li>failures of the self-tests</h:li> <h:li>TSF software integrity verification failures</h:li> <h:li> <selectables><selectable id="fpt_not_ext.1.1_5" exclusive="yes">no other failures</selectable><selectable id="fpt_not_ext.1.1_6"><assignable id="fpt_not_ext.1.1_6">other failures</assignable></selectable></selectables></h:li></h:ul></title>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall verify that the TSS describes critical failures that may
                 occur and the actions to be taken upon these critical failures.
@@ -11609,7 +11609,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
         <f-component cc-id="fpt_stm.1" id="fpt-stm-1" name="Reliable Time Stamps">
           <f-element id="fel-timestamp">
             <title>The TSF shall be able to provide reliable time stamps <h:b>for its own use</h:b>. </title>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall examine the TSS to ensure that it lists each security
                 function that makes use of time. The TSS provides a description of how the time is
@@ -11659,7 +11659,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               The TSF shall provide authorized users with the capability to verify the integrity of [<h:i>[TSF DRBG defined in FCS_RBG.1]</h:i>].
             </title>
             <note role="application">This SFR is a required dependency of FCS_RBG.1. It is intended to require that any DRBG implemented by the TOE undergo health testing at startup (and optionally in other circumstances) to ensure that the random bit generation functionality has not been degraded. If the TSF supports multiple DRBGs, this SFR should be iterated to describe the self-test behavior for each. The TSF's response to a DRBG health test failure is addressed by FPT_FLS.1.</note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 <h:p>The	evaluator shall examine the TSS to ensure that it details the self-tests that are run by the TSF along with how they are run. This description should include an outline of what the tests are actually doing. The evaluator shall ensure that the TSS makes an argument that the tests are sufficient to demonstrate that the DRBG is operating correctly.</h:p>
                 <h:p>
@@ -11704,7 +11704,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               <h:p>The cryptographic functionality includes the cryptographic operations in FCS_COP and the key generation functions in FCS_CKM. DRBG self-test functionality is specifically addressed by FPT_TST.1.</h:p>
               <h:p>The TSF's response to a self-test failure is addressed by FPT_NOT_EXT.1.</h:p>
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall examine the TSS to ensure that it specifies the self-tests
                 that are performed at start-up. This description must include an outline of the test
@@ -11769,7 +11769,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               prior to its execution through the use of
               <assignable id="fpt_tst_ext.2.1_2">cryptographic or immutable hardware mechanism</assignable>.
             </title>
-            <aactivity level="element">
+            <aactivity level="component">
               <no-tests/>
             </aactivity>
           </f-element>
@@ -11795,7 +11795,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               libraries) is verified, "all executable code stored in mutable media" should be
               selected.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>There are no TSS evaluation activities for this component.<h:br/><h:br/></TSS>
               <Guidance>There are no guidance evaluation activities for this component.<h:br/><h:br/></Guidance>
               <Tests>The evaluation activity shall be completed in conjunction with FPT_TST_EXT.2/PREKERNEL
@@ -11841,7 +11841,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               executable code must be protected, such as being implemented in hardware or in
               read-only memory (ROM).
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall verify that the TSS section of the ST includes a description
                 of the boot procedures, including a description of the entire bootchain, of the
@@ -11932,7 +11932,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               Validity is determined by the certificate path, the expiration
             date, and the revocation status in accordance with RFC 5280.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>There are no TSS evaluation activities for this component.<h:br/><h:br/></TSS>
               <Guidance>There are no guidance evaluation activities for this component.<h:br/><h:br/></Guidance>
               <Tests>Testing for this component is performed in conjunction with the Evaluation
@@ -11963,7 +11963,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               of installed mobile applications.</title>
             <note role="application">The current version of mobile applications is the name and
               published version number of each installed mobile application.</note>
-            <aactivity level="element">
+            <aactivity level="component">
               The evaluator shall establish a test environment consisting of the Mobile
               Device and any supporting software that demonstrates usage of the management
               functions. This can be test software from the developer, a reference implementation of
@@ -12058,7 +12058,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               <xref to="X509"/>.
               Additionally, FPT_TUD_EXT.4 must be included in the ST.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall verify that the TSS section of the ST describes all TSF
                 software update mechanisms for updating the system software. The evaluator shall
@@ -12134,7 +12134,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               in
               <xref to="fel-app-verify-how"/>.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall verify that the TSS describes how mobile application software
                 is verified at installation. The evaluator shall ensure that this method uses a
@@ -12192,7 +12192,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               Validity is determined by the certificate path, the expiration
               date, and the revocation status in accordance with RFC 5280.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>There are no TSS evaluation activities for this component.<h:br/><h:br/></TSS>
               <Guidance>There are no guidance evaluation activities for this component.<h:br/><h:br/></Guidance>
               <Tests>Testing for this component is performed in conjunction with the Evaluation
@@ -12233,7 +12233,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               certificate used to verify the signature is set as defined in FMT_SMF_EXT.1 function
               <xref to="mf-digSign"/>.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall verify that the TSS describes how mobile application software
                 is verified at installation. The evaluator shall ensure that this method uses a
@@ -12265,7 +12265,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
             <note role="application">A later version has a larger version number. The method for
               distinguishing newer software versions from older versions is determined by the
               manufacturer.</note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall verify that the TSS describes the mechanism that prevents the
                 TSF from installing software updates that are an older version that the currently
@@ -12337,7 +12337,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               <xref to="mf-screenlock"/>. The user/administrator-initiated lock is defined in FMT_SMF_EXT.1 function
               <xref to="mf-lockState"/>.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall verify the TSS describes the actions performed upon
                 transitioning to the locked state.
@@ -12377,7 +12377,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
               unlock. The banner is configured as defined in FMT_SMF_EXT.1 function
               <xref to="mf-unlockBanner"/>.
             </note>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>The TSS shall describe when the banner is displayed.<h:br/><h:br/></TSS>
               <Guidance>There are no guidance evaluation activities for this component.<h:br/><h:br/></Guidance>
               <Tests>
@@ -12494,7 +12494,7 @@ FPT_TST_EXT.2(2) - POSTKERNEL
                 <selectable id="ftp_itc_ext.1.3_2" exclusive="yes">no other connections</selectable>
               </selectables>.
             </title>
-            <aactivity level="element">
+            <aactivity level="component">
               <TSS>
                 The evaluator shall examine the TSS to determine that it describes the details
                 of the TOE connecting to access points, VPN Gateways, and other trusted IT products
