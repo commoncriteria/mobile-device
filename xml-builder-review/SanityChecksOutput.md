@@ -88,6 +88,8 @@
 * Error: Detected multiple elements with an id of 'sel-fcs-ckm-ak-lms'.
 * Error: Detected multiple elements with an id of 'sel-exp-skg-256'.
 * Error: Detected multiple elements with an id of 'sel-exp-skg-256'.
+* Error: Detected multiple elements with an id of 'fcs_ckm.6.1_2'.
+* Error: Detected multiple elements with an id of 'fcs_ckm.6.1_2'.
 * Error: Detected multiple elements with an id of 'sel-fcs-ckm-kat-dh'.
 * Error: Detected multiple elements with an id of 'sel-kat-ffc-modp3072'.
 * Error: Detected multiple elements with an id of 'sel-kat-ffc-modp4096'.
@@ -114,7 +116,37 @@
 * Error: Detected multiple elements with an id of 'sel-exp-kat-ecdh-P384'.
 * Error: Detected multiple elements with an id of 'sel-exp-kat-ecdh-P521'.
 * Error: Detected multiple elements with an id of 'fel-sign-how'.
+* Error: Detected multiple elements with an id of 'sel-fcs-cop-siggen-rsa-pss'.
+* Error: Detected multiple elements with an id of 'sel-fcs-cop-siggen-rsa-pss'.
 * Error: Detected multiple elements with an id of 'fel-sign-how'.
+* Error: Detected multiple elements with an id of 'fdp_ifc_ext.1.1_3'.
+* Error: Detected multiple elements with an id of 'fdp_ifc_ext.1.1_3'.
+* Error: Detected multiple elements with an id of 'fia_pmg_ext.1.1_2'.
+* Error: Detected multiple elements with an id of 'fia_pmg_ext.1.1_2'.
+* Error: Detected multiple elements with an id of 'fia_pmg_ext.1.1_13'.
+* Error: Detected multiple elements with an id of 'fia_pmg_ext.1.1_13'.
+* Error: Detected multiple elements with an id of 'fia_uau_ext.2.1_1'.
+* Error: Detected multiple elements with an id of 'fia_uau_ext.2.1_1'.
+* Error: Detected multiple elements with an id of 'fmt_smf_ext.1.1_5'.
+* Error: Detected multiple elements with an id of 'fmt_smf_ext.1.1_5'.
+* Error: Detected multiple elements with an id of 'fmt_smf_ext.1.1_7'.
+* Error: Detected multiple elements with an id of 'fmt_smf_ext.1.1_7'.
+* Error: Detected multiple elements with an id of 'fmt_smf_ext.1.1_12'.
+* Error: Detected multiple elements with an id of 'fmt_smf_ext.1.1_12'.
+* Error: Detected multiple elements with an id of 'fmt_smf_ext.2.1_3'.
+* Error: Detected multiple elements with an id of 'fmt_smf_ext.2.1_3'.
+* Error: Detected multiple elements with an id of 'fmt_smf_ext.2.1_4'.
+* Error: Detected multiple elements with an id of 'fmt_smf_ext.2.1_4'.
+* Error: Detected multiple elements with an id of 'fpt_aex_ext.6.1_2'.
+* Error: Detected multiple elements with an id of 'fpt_aex_ext.6.1_2'.
+* Error: Detected multiple elements with an id of 'fpt_not_ext.1.1_3'.
+* Error: Detected multiple elements with an id of 'fpt_not_ext.1.1_3'.
+* Error: Detected multiple elements with an id of 'fpt_not_ext.1.1_6'.
+* Error: Detected multiple elements with an id of 'fpt_not_ext.1.1_6'.
+* Error: Detected multiple elements with an id of 'fpt_tst_ext.2.1_POSTKERNEL_1'.
+* Error: Detected multiple elements with an id of 'fpt_tst_ext.2.1_POSTKERNEL_1'.
+* Error: Detected multiple elements with an id of 'fpt_tud_ext.2.1_1'.
+* Error: Detected multiple elements with an id of 'fpt_tud_ext.2.1_1'.
 * Error: Detected dangling ref-id to 'dummy-ref-id'.
 	  /PP[1]""/sec:Introduction[1]""/section[5]"This sect"/package-usage-list[1]""/package-usage[1]""/usage[1]""/config[1]""/ref-id[1]"dummy-ref"
 * Error: Detected dangling ref-id to 'dummy-ref-id'.
@@ -281,6 +313,8 @@ Unable to make an xref for |feature| /PP[1]""/sec:Introduction[1]""/section[4]"T
 Unable to make an xref for |feature| /PP[1]""/sec:Introduction[1]""/section[4]"The featu"/implements[1]""/feature[1]""
 * Warning: Since FCS_CKM_EXT.5.1 has an 'id' attribute in a descendant node in the title, you probably need to define an alternative 'ext-comp-def-title'.
                        
+* Warning: Since FCS_CKM_EXT.7.1 has an 'id' attribute in a descendant node in the title, you probably need to define an alternative 'ext-comp-def-title'.
+                       
 * Warning: Since FCS_CKM_EXT.8.1 has an 'id' attribute in a descendant node in the title, you probably need to define an alternative 'ext-comp-def-title'.
                        
 * Warning: Since FCS_STG_EXT.1.3 has an 'id' attribute in a descendant node in the title, you probably need to define an alternative 'ext-comp-def-title'.
@@ -295,6 +329,8 @@ Unable to make an xref for |feature| /PP[1]""/sec:Introduction[1]""/section[4]"T
                        
 * Warning: Since FDP_IFC_EXT.1.1 has an 'id' attribute in a descendant node in the title, you probably need to define an alternative 'ext-comp-def-title'.
                        
+* Warning: Since FDP_UPC_EXT.1.1 has an 'id' attribute in a descendant node in the title, you probably need to define an alternative 'ext-comp-def-title'.
+                       
 * Warning: Since FIA_PMG_EXT.1.1 has an 'id' attribute in a descendant node in the title, you probably need to define an alternative 'ext-comp-def-title'.
                        
 * Warning: Since FIA_TRT_EXT.1.1 has an 'id' attribute in a descendant node in the title, you probably need to define an alternative 'ext-comp-def-title'.
@@ -303,11 +339,17 @@ Unable to make an xref for |feature| /PP[1]""/sec:Introduction[1]""/section[4]"T
                        
 * Warning: Since FIA_UAU_EXT.2.1 has an 'id' attribute in a descendant node in the title, you probably need to define an alternative 'ext-comp-def-title'.
                        
+* Warning: Since FPT_AEX_EXT.5.2 has an 'id' attribute in a descendant node in the title, you probably need to define an alternative 'ext-comp-def-title'.
+                       
 * Warning: Since FPT_AEX_EXT.6.1 has an 'id' attribute in a descendant node in the title, you probably need to define an alternative 'ext-comp-def-title'.
+                       
+* Warning: Since FPT_BLT_EXT.1.1 has an 'id' attribute in a descendant node in the title, you probably need to define an alternative 'ext-comp-def-title'.
                        
 * Warning: Since FPT_NOT_EXT.1.1 has an 'id' attribute in a descendant node in the title, you probably need to define an alternative 'ext-comp-def-title'.
                        
 * Warning: Since FPT_NOT_EXT.2.1 has an 'id' attribute in a descendant node in the title, you probably need to define an alternative 'ext-comp-def-title'.
+                       
+* Warning: Since FPT_TST_EXT.2.1 has an 'id' attribute in a descendant node in the title, you probably need to define an alternative 'ext-comp-def-title'.
                        
 * Warning: Since FPT_TUD_EXT.2.1 has an 'id' attribute in a descendant node in the title, you probably need to define an alternative 'ext-comp-def-title'.
                        
@@ -316,6 +358,8 @@ Unable to make an xref for |feature| /PP[1]""/sec:Introduction[1]""/section[4]"T
 * Warning: Since FPT_TUD_EXT.2.3 has an 'id' attribute in a descendant node in the title, you probably need to define an alternative 'ext-comp-def-title'.
                        
 * Warning: Since FPT_TUD_EXT.5.1 has an 'id' attribute in a descendant node in the title, you probably need to define an alternative 'ext-comp-def-title'.
+                       
+* Warning: Since FTA_SSL_EXT.1.3 has an 'id' attribute in a descendant node in the title, you probably need to define an alternative 'ext-comp-def-title'.
                        
 * Warning: Since FTP_ITC_EXT.1.3 has an 'id' attribute in a descendant node in the title, you probably need to define an alternative 'ext-comp-def-title'.
                        
